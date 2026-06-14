@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 2 — KCL & KVL | EV Charging PBL</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">⚡ Kirchhoff PBL</div>
+  <div class="nav-center">
+    <button class="nav-btn" onclick="location.href='index.html'">Overview</button>
+    <button class="nav-btn" onclick="location.href='lesson1.html'">L1 情境导入</button>
+    <button class="nav-btn active">L2 知识建构</button>
+    <button class="nav-btn" onclick="location.href='lesson3.html'">L3 技能训练</button>
+    <button class="nav-btn" onclick="location.href='lesson4.html'">L4 电路设计</button>
+    <button class="nav-btn" onclick="location.href='lesson5.html'">L5 实验探究</button>
+    <button class="nav-btn" onclick="location.href='lesson6.html'">L6 成果展示</button>
+  </div>
+  <div class="progress-mini"></div>
+</nav>
+
+<div class="page">
+  <div class="hero animate">
+    <h1>Lesson 2: Knowledge Construction — Kirchhoff's Laws</h1>
+    <p class="subtitle">第2课时：<span class="cn">知识建构 — 基尔霍夫定律</span></p>
+    <div class="meta">
+      <span>⏱ 45 min</span>
+      <span>🔬 Experiment + Theory</span>
+      <span>👥 Group + Individual</span>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- ═══ Phase 1: KCL ═══ -->
+    <div class="section animate delay-1">
+      <div class="section-header">
+        <div class="icon">📐</div>
+        <h2>Phase 1: KCL — Kirchhoff's Current Law <span class="badge">12 min</span></h2>
+      </div>
+
+      <div class="card open">
+        <div class="card-head"><h3>What is KCL? / 什么是KCL？</h3><div class="arrow">▼</div></div>
+        <div class="card-body">
+          <div class="formula">∑I<sub>in</sub> = ∑I<sub>out</sub></div>
+          <p><strong>The total current entering a junction equals the total current leaving it.</strong></p>
+          <p><span class="cn">流入一个节点的总电流等于流出该节点的总电流。</span></p>
+
+          <div class="highlight green">
+            <strong>💡 Water Analogy / 水流类比：</strong><br>
+            Think of a pipe that splits into three smaller pipes. The total water flowing in must equal the total water flowing out — water can't disappear or appear from nowhere!<br>
+            <span class="cn">就像一根水管分成三根小水管——流进去的水总量必须等于流出来的水总量！</span>
+          </div>
+
+          <div class="img-card">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=900&q=80" alt="Junction" loading="lazy">
+            <div class="caption">The transformer output terminal is a "node" — current splits to each charging pile</div>
+          </div>
+
+          <p><strong>In our charging station:</strong> The transformer output is a node. Total current splits among all charging piles.</p>
+        </div>
+      </div>
+
+      <!-- KCL Experiment -->
+      <div class="card-static">
+        <h3 style="font-size:15px;margin-bottom:10px;">🔬 KCL Experiment / KCL实验探究</h3>
+        <p><strong>Task:</strong> Build a 1-in-3-out circuit and verify KCL.</p>
+        <table>
+          <tr><th>Component</th><th>Value</th></tr>
+          <tr><td>Power supply</td><td>6.0 V DC</td></tr>
+          <tr><td>R₁</td><td>10 Ω</td></tr>
+          <tr><td>R₂</td><td>22 Ω</td></tr>
+          <tr><td>R₃</td><td>47 Ω</td></tr>
+        </table>
+        <p>Measure I<sub>total</sub>, I₁, I₂, I₃ and verify: I<sub>total</sub> = I₁ + I₂ + I₃</p>
+
+        <div class="task-box" style="margin-top:12px;">
+          <h4>📊 Record Your Data / 记录数据</h4>
+          <table>
+            <tr><th>Measurement</th><th>Your Value (A)</th><th>Group Average (A)</th></tr>
+            <tr><td>I<sub>total</sub></td><td></td><td></td></tr>
+            <tr><td>I₁ (through R₁)</td><td></td><td></td></tr>
+            <tr><td>I₂ (through R₂)</td><td></td><td></td></tr>
+            <tr><td>I₃ (through R₃)</td><td></td><td></td></tr>
+            <tr><td>I₁ + I₂ + I₃</td><td></td><td></td></tr>
+          </table>
+          <div class="highlight" style="margin-top:10px;">
+            <strong>Conclusion:</strong> I<sub>total</sub> <span style="color:var(--accent3)">≈</span> I₁ + I₂ + I₃ &nbsp;→&nbsp; KCL is <strong>verified! ✓</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video: KCL Explained -->
+      <div class="card">
+        <div class="card-head"><h3>📺 Video: KCL Explained Visually</h3><div class="arrow">▼</div></div>
+        <div class="card-body">
+          <div class="video-wrap">
+            <div class="video-placeholder" onclick="this.parentElement.innerHTML='<iframe src=\'https://www.youtube.com/embed/6O2kZKq1mYE?autoplay=1\' allowfullscreen allow=\'autoplay\'></iframe>'">
+              <div class="play">▶</div>
+              <span>Kirchhoff's Current Law — visual explanation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Phase 2: KVL ═══ -->
+    <div class="section animate delay-2">
+      <div class="section-header">
+        <div class="icon">⚡</div>
+        <h2>Phase 2: KVL — Kirchhoff's Voltage Law <span class="badge">12 min</span></h2>
+      </div>
+
+      <div class="card open">
+        <div class="card-head"><h3>What is KVL? / 什么是KVL？</h3><div class="arrow">▼</div></div>
+        <div class="card-body">
+          <div class="formula">∑V = 0 &nbsp; (around any closed loop)</div>
+          <p><strong>The sum of all voltage changes around any closed loop is zero.</strong></p>
+          <p><span class="cn">沿任何闭合回路的所有电压变化之和为零。</span></p>
+
+          <div class="highlight">
+            <strong>💡 Hiking Analogy / 爬山类比：</strong><br>
+            If you hike up a mountain and return to your starting point, your total elevation change is zero. Voltage works the same way — what goes up must come down!<br>
+            <span class="cn">爬山回到起点，总高度变化为零。电压也是一样——升多少就要降多少！</span>
+          </div>
+
+          <div class="formula">V<sub>source</sub> = V<sub>wire</sub> + V<sub>load</sub></div>
+          <p>Power supply voltage = wire voltage drop + load voltage</p>
+          <p><span class="cn">电源电压 = 导线上的电压降 + 负载两端的电压</span></p>
+
+          <div class="highlight red">
+            <strong>⚠️ Why the farthest pile gets less power:</strong><br>
+            Longer wire → more resistance → more voltage drop → less voltage at the pile → less power (P = V²/R)<br>
+            <span class="cn">导线越长→电阻越大→电压降越大→充电桩电压越低→功率越小</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KVL Experiment -->
+      <div class="card-static">
+        <h3 style="font-size:15px;margin-bottom:10px;">🔬 KVL Experiment / KVL实验探究</h3>
+        <table>
+          <tr><th>Measurement Point</th><th>Voltage (V)</th></tr>
+          <tr><td>Power supply (V<sub>source</sub>)</td><td>_______</td></tr>
+          <tr><td>Across wire resistor (V<sub>wire</sub>)</td><td>_______</td></tr>
+          <tr><td>Across parallel combination (V<sub>parallel</sub>)</td><td>_______</td></tr>
+          <tr><td>V<sub>wire</sub> + V<sub>parallel</sub></td><td>_______</td></tr>
+        </table>
+        <div class="highlight green">
+          <strong>Conclusion:</strong> V<sub>source</sub> ≈ V<sub>wire</sub> + V<sub>parallel</sub> &nbsp;→&nbsp; KVL is <strong>verified! ✓</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Phase 3: Key Terms ═══ -->
+    <div class="section animate delay-3">
+      <div class="section-header">
+        <div class="icon">🔑</div>
+        <h2>Phase 3: Key Terms — 关键术语 <span class="badge">5 min</span></h2>
+      </div>
+
+      <div class="card-static">
+        <table>
+          <tr><th>Term / 术语</th><th>Definition / 定义</th><th>In Our Context / 在充电站中</th></tr>
+          <tr><td><strong>Node 节点</strong></td><td>Junction of 3+ branches</td><td>Transformer output terminal</td></tr>
+          <tr><td><strong>Branch 支路</strong></td><td>Circuit between two nodes</td><td>Each charging circuit</td></tr>
+          <tr><td><strong>Loop 回路</strong></td><td>Closed circuit path</td><td>Source → wire → pile → wire → source</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- ═══ Phase 4: Charging Time ═══ -->
+    <div class="section animate delay-4">
+      <div class="section-header">
+        <div class="icon">⏱️</div>
+        <h2>Phase 4: Charging Time Calculation <span class="badge">8 min</span></h2>
+      </div>
+
+      <div class="card open">
+        <div class="card-head"><h3>Charging Time Formula / 充电时间公式</h3><div class="arrow">▼</div></div>
+        <div class="card-body">
+          <div class="formula">t (hours) = Battery Capacity (kWh) ÷ [Charging Power (kW) × Efficiency]</div>
+
+          <table>
+            <tr><th>Scenario</th><th>Power</th><th>Calculation (60kWh, 90%)</th><th>Result</th></tr>
+            <tr><td>Single car 🚗</td><td>55 kW</td><td>60 ÷ (55 × 0.9)</td><td><strong style="color:var(--accent3)">73 min</strong></td></tr>
+            <tr><td>Two cars — A 🚗🚗</td><td>38 kW</td><td>60 ÷ (38 × 0.9)</td><td><strong style="color:var(--warn)">105 min</strong></td></tr>
+            <tr><td>Two cars — B 🚗🚗</td><td>42 kW</td><td>60 ÷ (42 × 0.9)</td><td><strong style="color:var(--warn)">95 min</strong></td></tr>
+          </table>
+
+          <div class="highlight yellow">
+            <strong>📌 Important Note:</strong><br>
+            In reality, charging power is <strong>NOT constant</strong>. It decreases as the battery approaches full charge to protect the battery. We assume constant power for calculation simplicity.<br>
+            <span class="cn">实际上充电功率不是恒定的——电池快满时功率会降低以保护电池。计算时我们假设恒定。</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-box">
+        <h4>📝 Your Turn: Calculate / 你来算</h4>
+        <p>An EV has a <strong>75 kWh</strong> battery. It charges at <strong>40 kW</strong> with <strong>90%</strong> efficiency.</p>
+        <textarea data-save-id="l2-charging-calc" placeholder="t = 75 ÷ (40 × 0.9) = ?&#10;&#10;Your answer: "></textarea>
+      </div>
+    </div>
+
+    <!-- ═══ Phase 5: Discussion ═══ -->
+    <div class="section animate delay-5">
+      <div class="section-header">
+        <div class="icon">💬</div>
+        <h2>Phase 5: Group Discussion <span class="badge">5 min</span></h2>
+      </div>
+
+      <div class="discussion">
+        <h4>💬 Discuss in Groups</h4>
+        <ul class="questions">
+          <li><span class="q-num">1</span> Can you now explain why the transformer buzzes louder with more cars? (Hint: think about current and magnetostriction)</li>
+          <li><span class="q-num">2</span> If a transformer is rated at 100A and each car draws 45A, how many cars can charge simultaneously at full power?</li>
+          <li><span class="q-num">3</span> What happens if 4 cars try to charge at the same time? Calculate the current per car.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ═══ Quick Quiz ═══ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon">🧠</div>
+        <h2>Quick Check — 快速检测</h2>
+      </div>
+
+      <div class="quiz-box">
+        <h4>Q1: KCL — I_total = 120A, I_A = 45A, I_B = 38A. Find I_C.</h4>
+        <p class="q">A junction has 120A total. Branch A = 45A, Branch B = 38A. What is I_C?</p>
+        <ul class="quiz-options">
+          <li onclick="selectOption(this, false)">A. 75 A</li>
+          <li onclick="selectOption(this, true)" data-correct="true">B. 37 A</li>
+          <li onclick="selectOption(this, false)">C. 83 A</li>
+          <li onclick="selectOption(this, false)">D. 120 A</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-box">
+        <h4>Q2: KVL — Supply = 380V, wire drop = 18V, contact drop = 2V. Find pile voltage.</h4>
+        <p class="q">A charging circuit: 380V supply, 18V wire drop, 2V contact drop. Pile voltage = ?</p>
+        <ul class="quiz-options">
+          <li onclick="selectOption(this, false)">A. 400 V</li>
+          <li onclick="selectOption(this, true)" data-correct="true">B. 360 V</li>
+          <li onclick="selectOption(this, false)">C. 380 V</li>
+          <li onclick="selectOption(this, false)">D. 378 V</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+
+    <!-- ═══ Homework ═══ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon">📚</div>
+        <h2>Homework — 课后作业</h2>
+      </div>
+
+      <div class="tabs-container">
+        <div class="tabs">
+          <button class="tab-btn active" id="tab-l2h1" onclick="switchTab('tab-l2h1')">Level 1 基础</button>
+          <button class="tab-btn" id="tab-l2h2" onclick="switchTab('tab-l2h2')">Level 2 提高</button>
+          <button class="tab-btn" id="tab-l2h3" onclick="switchTab('tab-l2h3')">Level 3 拓展</button>
+        </div>
+        <div class="tab-pane active" id="pane-l2h1">
+          <div class="card-static">
+            <ol>
+              <li>State KCL in your own words.</li>
+              <li>State KVL in your own words.</li>
+              <li>I<sub>total</sub>=120A, I<sub>A</sub>=45A, I<sub>B</sub>=38A. Find I<sub>C</sub>.</li>
+              <li>Supply=380V, wire drop=18V, contact drop=2V. Find pile voltage.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="tab-pane" id="pane-l2h2">
+          <div class="card-static">
+            <ol>
+              <li>EV battery=75kWh, power=60kW, efficiency=90%. Find charging time.</li>
+              <li>Power drops to 40kW. How much longer to charge the same battery?</li>
+              <li>Battery at 20%→80%. How long at 60kW?</li>
+              <li>Three branches: I₁=2.5A, I₂=1.8A, I₃=3.2A. Find total current.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="tab-pane" id="pane-l2h3">
+          <div class="card-static">
+            <ol>
+              <li>First 30min at 60kW, then linear decrease to 30kW. Calculate time for 20%→80% on a 75kWh battery.</li>
+              <li>Why does a transformer buzz more under load? Research <strong>magnetostriction</strong> and write 150 words.</li>
+              <li>The grid operates at 50Hz. How many times per second does the transformer core vibrate? How does this relate to the buzzing sound?</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <p><a href="lesson1.html" style="color:var(--accent);text-decoration:none;">← Lesson 1</a> &nbsp;|&nbsp; <a href="index.html" style="color:var(--accent);text-decoration:none;">Overview</a> &nbsp;|&nbsp; <a href="lesson3.html" style="color:var(--accent);text-decoration:none;">Lesson 3 →</a></p>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 3 — Skill Training | EV Charging PBL</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">⚡ Kirchhoff PBL</div>
+  <div class="nav-center">
+    <button class="nav-btn" onclick="location.href='index.html'">Overview</button>
+    <button class="nav-btn" onclick="location.href='lesson1.html'">L1</button>
+    <button class="nav-btn" onclick="location.href='lesson2.html'">L2</button>
+    <button class="nav-btn active">L3 技能训练</button>
+    <button class="nav-btn" onclick="location.href='lesson4.html'">L4</button>
+    <button class="nav-btn" onclick="location.href='lesson5.html'">L5</button>
+    <button class="nav-btn" onclick="location.href='lesson6.html'">L6</button>
+  </div>
+  <div class="progress-mini"></div>
+</nav>
+
+<div class="page">
+  <div class="hero animate">
+    <h1>Lesson 3: Skill Training — Applying Kirchhoff's Laws</h1>
+    <p class="subtitle">第3课时：<span class="cn">技能训练 — 基尔霍夫定律的应用</span></p>
+    <div class="meta">
+      <span>⏱ 45 min</span>
+      <span>🧮 Problem Solving</span>
+      <span>👤 Individual + 👥 Group</span>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- ═══ Phase 1: 5-Step Method ═══ -->
+    <div class="section animate delay-1">
+      <div class="section-header">
+        <div class="icon">🔧</div>
+        <h2>Phase 1: 5-Step Problem-Solving Method <span class="badge">5 min</span></h2>
+      </div>
+
+      <div class="card-static">
+        <div class="step-flow">
+          <div class="step">
+            <h4>Step 1: Identify all nodes and loops</h4>
+            <p>Mark every junction and every closed path. <span class="cn">识别所有节点和回路。</span></p>
+          </div>
+          <div class="step">
+            <h4>Step 2: Assign current directions</h4>
+            <p>Your choice — if wrong, the answer will be negative. <span class="cn">设定电流方向（选错会得负值，没关系！）</span></p>
+          </div>
+          <div class="step">
+            <h4>Step 3: Apply KCL at each node</h4>
+            <p>n nodes → n−1 independent equations. <span class="cn">列KCL方程。</span></p>
+          </div>
+          <div class="step">
+            <h4>Step 4: Apply KVL around each loop</h4>
+            <p>Walk the loop: voltage rises = voltage drops. <span class="cn">列KVL方程。</span></p>
+          </div>
+          <div class="step">
+            <h4>Step 5: Solve the system</h4>
+            <p>Substitute and solve. Check your answer! <span class="cn">解方程组，验证答案。</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Phase 2: Example 1 ═══ -->
+    <div class="section animate delay-2">
+      <div class="section-header">
+        <div class="icon">📝</div>
+        <h2>Phase 2: Example 1 — KCL Application <span class="badge">8 min</span></h2>
+      </div>
+
+      <div class="card open">
+        <div class="card-head"><h3>Example 1: Transformer Junction</h3><div class="arrow">▼</div></div>
+        <div class="card-body">
+          <div class="highlight">
+            <strong>Problem:</strong> The transformer outputs <strong>80A</strong> to 3 charging piles. Pile A draws <strong>30A</strong>, Pile B draws <strong>25A</strong>. Find the current in Pile C.
+          </div>
+
+          <p><strong>Working:</strong></p>
+          <div class="formula">I<sub>total</sub> = I<sub>A</sub> + I<sub>B</sub> + I<sub>C</sub></div>
+          <div class="formula">80 = 30 + 25 + I<sub>C</sub></div>
+          <div class="formula">I<sub>C</sub> = 80 − 55 = <strong>25 A</strong></div>
+        </div>
+      </div>
+
+      <div class="task-box">
+        <h4>📝 Your Turn: Practice KCL</h4>
+        <p>A junction has total incoming current of <strong>150A</strong>. Branch A = <strong>55A</strong>, Branch B = <strong>42A</strong>, Branch C = <strong>33A</strong>. What is Branch D?</p>
+        <textarea data-save-id="l3-kcl-practice" placeholder="I_D = 150 - 55 - 42 - 33 = ?"></textarea>
+      </div>
+    </div>
+
+    <!-- ═══ Phase 3: Example 2 ═══ -->
+    <div class="section animate delay-3">
+      <div class="section-header">
+        <div class="icon">⚡</div>
+        <h2>Phase 3: Example 2 — KVL Application <span class="badge">8 min</span></h2>
+      </div>
+
+      <div class="card open">
+        <div class="card-head"><h3>Example 2: Voltage Drop in Long Wire</h3><div class="arrow">▼</div></div>
+        <div class="card-body">
+          <div class="highlight">
+            <strong>Problem:</strong> A charging pile is <strong>50m</strong> from the transformer, using <strong>4mm²</strong> copper wire (100m round trip, R ≈ 0.44Ω). When current = <strong>100A</strong>, find the voltage drop and the pile voltage.
+          </div>
+
+          <div class="formula">V<sub>drop</sub> = I × R = 100 × 0.44 = <strong>44 V</strong></div>
+          <div class="formula">V<sub>pile</sub> = 380 − 44 = <strong>336 V</strong></div>
+
+          <div class="highlight red">
+            <strong>⚠️ Discussion:</strong><br>
+            Voltage drop = 44 / 380 = <strong>11.6%</strong><br>
+            National standard requires ≤ ±10%. <strong>This wire is too thin!</strong><br>
+            <span class="cn">电压降超过国家标准！导线太细了，需要加粗。</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>📺 Science Video: Why Wire Thickness Matters</h3><div class="arrow">▼</div></div>
+        <div class="card-body">
+          <div class="video-wrap">
+            <div class="video-placeholder" onclick="this.parentElement.innerHTML='<iframe src=\'https://www.youtube.com/embed/videoseries?list=PLQ4eZfSjVJj8KVL_example&autoplay=1\' allowfullscreen allow=\'autoplay\'></iframe>'">
+              <div class="play">▶</div>
+              <span>Wire resistance and voltage drop — explained</span>
+            </div>
+          </div>
+          <p style="font-size:12px;color:var(--text3);">Watch how wire thickness affects voltage delivery over distance.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Phase 4: Core Example ═══ -->
+    <div class="section animate delay-4">
+      <div class="section-header">
+        <div class="icon">🎯</div>
+        <h2>Phase 4: THE CORE EXAMPLE — Two-Loop Circuit <span class="badge">15 min</span></h2>
+      </div>
+
+      <div class="card open">
+        <div class="card-head"><h3>🔥 Core Example: Two Piles Sharing a Trunk Line</h3><div class="arrow">▼</div></div>
+        <div class="card-body">
+          <div class="highlight">
+            <strong>Scenario:</strong> Two piles share a trunk line from the transformer.<br><br>
+            <table>
+              <tr><th>Component</th><th>Resistance</th></tr>
+              <tr><td>Trunk line (shared)</td><td>0.2 Ω</td></tr>
+              <tr><td>Branch A: wire + pile</td><td>0.3 Ω + 3.8 Ω = 4.1 Ω</td></tr>
+              <tr><td>Branch B: wire + pile</td><td>0.5 Ω + 4.2 Ω = 4.7 Ω</td></tr>
+              <tr><td>Supply</td><td>380 V</td></tr>
+            </table>
+          </div>
+
+          <div class="step-flow">
+            <div class="step">
+              <h4>KCL at the junction:</h4>
+              <div class="formula">I = I₁ + I₂</div>
+            </div>
+            <div class="step">
+              <h4>KVL (Loop A):</h4>
+              <div class="formula">380 − 0.2I − 4.1I₁ = 0</div>
+            </div>
+            <div class="step">
+              <h4>KVL (Loop B):</h4>
+              <div class="formula">380 − 0.2I − 4.7I₂ = 0</div>
+            </div>
+            <div class="step">
+              <h4>Substitute I = I₁ + I₂:</h4>
+              <p>Loop A: 380 − 0.2(I₁ + I₂) − 4.1I₁ = 0 → 380 = 4.3I₁ + 0.2I₂</p>
+              <p>Loop B: 380 − 0.2(I₁ + I₂) − 4.7I₂ = 0 → 380 = 0.2I₁ + 4.9I₂</p>
+            </div>
+            <div class="step">
+              <h4>Solving:</h4>
+              <div class="formula">I₁ ≈ 46.3 A &nbsp;&nbsp;&nbsp; I₂ ≈ 39.6 A &nbsp;&nbsp;&nbsp; I = 85.9 A</div>
+            </div>
+          </div>
+
+          <div class="highlight green">
+            <strong>Power for each pile:</strong><br>
+            P<sub>A</sub> = I₁² × 3.8 = 46.3² × 3.8 ≈ <strong>8,140 W = 8.14 kW</strong><br>
+            P<sub>B</sub> = I₂² × 4.2 = 39.6² × 4.2 ≈ <strong>6,586 W = 6.59 kW</strong>
+          </div>
+
+          <div class="highlight red">
+            <strong>🔑 KEY INSIGHT / 核心理解：</strong><br><br>
+            If only Pile A charged: I = 380/(0.2+0.3+3.8) ≈ 88.4A → P ≈ 29.7 kW<br>
+            But with both charging: P<sub>A</sub> ≈ 8.1 kW, P<sub>B</sub> ≈ 6.6 kW<br><br>
+            <span class="cn"><strong>这就是"一个人充功率高，两个人充功率低"的根本原因！</strong></span><br>
+            The trunk line resistance (0.2Ω) creates a shared voltage drop that affects BOTH piles.
+          </div>
+        </div>
+      </div>
+
+      <div class="task-box">
+        <h4>📝 Your Turn: Solve It Yourself</h4>
+        <p>Try solving the system step by step. Use the substitution method.</p>
+        <textarea data-save-id="l3-core-work" placeholder="Step 1: Write KCL...&#10;Step 2: Write KVL for Loop A...&#10;Step 3: Write KVL for Loop B...&#10;Step 4: Substitute and solve..."></textarea>
+      </div>
+    </div>
+
+    <!-- ═══ Phase 5: Group Practice ═══ -->
+    <div class="section animate delay-5">
+      <div class="section-header">
+        <div class="icon">👥</div>
+        <h2>Phase 5: Group Practice — 小组练习 <span class="badge">8 min</span></h2>
+      </div>
+
+      <div class="discussion">
+        <h4>👥 Group Challenge</h4>
+        <p style="font-size:13px;color:var(--text2);margin-bottom:10px;">Work together to solve this circuit:</p>
+        <p><strong>Circuit:</strong> Supply 380V, internal r=0.05Ω, trunk=0.1Ω</p>
+        <p>Pile A: 0.04Ω wire + 3.5Ω pile &nbsp;&nbsp;|&nbsp;&nbsp; Pile B: 0.08Ω wire + 4.0Ω pile</p>
+        <ul class="questions">
+          <li><span class="q-num">1</span> Write the KCL equation.</li>
+          <li><span class="q-num">2</span> Write KVL for both loops.</li>
+          <li><span class="q-num">3</span> Solve for I, I₁, I₂.</li>
+          <li><span class="q-num">4</span> Calculate power of each pile.</li>
+        </ul>
+      </div>
+
+      <div class="task-box">
+        <h4>📝 Group Solution / 小组解答</h4>
+        <textarea data-save-id="l3-group-work" placeholder="KCL: &#10;KVL (A): &#10;KVL (B): &#10;&#10;I = &#10;I₁ = &#10;I₂ = &#10;&#10;P_A = &#10;P_B = "></textarea>
+      </div>
+    </div>
+
+    <!-- ═══ Quick Quiz ═══ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon">🧠</div>
+        <h2>Quick Check</h2>
+      </div>
+
+      <div class="quiz-box">
+        <h4>Q1: In the two-loop circuit, if only Pile A charges (Pile B disconnected), what is the current?</h4>
+        <p class="q">Trunk: 0.2Ω, Branch A: 0.3Ω+3.8Ω, Supply: 380V</p>
+        <ul class="quiz-options">
+          <li onclick="selectOption(this, false)">A. 100 A</li>
+          <li onclick="selectOption(this, true)" data-correct="true">B. 88.4 A</li>
+          <li onclick="selectOption(this, false)">C. 76.0 A</li>
+          <li onclick="selectOption(this, false)">D. 95.0 A</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-box">
+        <h4>Q2: A negative current value means:</h4>
+        <p class="q">计算得到负电流值意味着什么？</p>
+        <ul class="quiz-options">
+          <li onclick="selectOption(this, false)">A. The calculation is wrong</li>
+          <li onclick="selectOption(this, true)" data-correct="true">B. The actual current flows opposite to your assumed direction</li>
+          <li onclick="selectOption(this, false)">C. The circuit is broken</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+
+    <!-- ═══ Homework ═══ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon">📚</div>
+        <h2>Homework</h2>
+      </div>
+      <div class="tabs-container">
+        <div class="tabs">
+          <button class="tab-btn active" id="tab-l3h1" onclick="switchTab('tab-l3h1')">Level 1</button>
+          <button class="tab-btn" id="tab-l3h2" onclick="switchTab('tab-l3h2')">Level 2</button>
+          <button class="tab-btn" id="tab-l3h3" onclick="switchTab('tab-l3h3')">Level 3</button>
+        </div>
+        <div class="tab-pane active" id="pane-l3h1">
+          <div class="card-static">
+            <ol>
+              <li>Junction: I_in=15A, I₁=6A, I₂=4A. Find I₃.</li>
+              <li>Loop: 12V battery, 2Ω + 4Ω resistors. Use KVL to find current.</li>
+              <li>Why does pile voltage decrease when wire gets longer?</li>
+              <li>What does a negative current value mean?</li>
+            </ol>
+          </div>
+        </div>
+        <div class="tab-pane" id="pane-l3h2">
+          <div class="card-static">
+            <p>Circuit: Supply 380V, r=0.05Ω, trunk=0.1Ω, Pile A: 0.04Ω+3.5Ω, Pile B: 0.08Ω+4.0Ω</p>
+            <ol>
+              <li>Write KCL equation.</li>
+              <li>Write KVL for both loops.</li>
+              <li>Solve for I, I₁, I₂.</li>
+              <li>Calculate P_A and P_B.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="tab-pane" id="pane-l3h3">
+          <div class="card-static">
+            <ol>
+              <li>If only Pile A charges in the Level 2 circuit, what is its power? Compare with the two-pile case. Explain the difference.</li>
+              <li>If the designer wants both piles within 10% power difference, which parameter(s) should be adjusted?</li>
+              <li>A real station uses AC, not DC. How does this change the analysis? (Research: impedance, power factor.)</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <p><a href="lesson2.html" style="color:var(--accent);text-decoration:none;">← Lesson 2</a> &nbsp;|&nbsp; <a href="index.html" style="color:var(--accent);text-decoration:none;">Overview</a> &nbsp;|&nbsp; <a href="lesson4.html" style="color:var(--accent);text-decoration:none;">Lesson 4 →</a></p>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

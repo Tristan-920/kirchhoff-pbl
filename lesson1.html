@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 1 — Context & Problem | EV Charging PBL</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Top Navigation -->
+<nav class="topnav">
+  <div class="brand">⚡ Kirchhoff PBL</div>
+  <div class="nav-center">
+    <button class="nav-btn" onclick="location.href='index.html'">Overview</button>
+    <button class="nav-btn active">L1 情境导入</button>
+    <button class="nav-btn" onclick="location.href='lesson2.html'">L2 知识建构</button>
+    <button class="nav-btn" onclick="location.href='lesson3.html'">L3 技能训练</button>
+    <button class="nav-btn" onclick="location.href='lesson4.html'">L4 电路设计</button>
+    <button class="nav-btn" onclick="location.href='lesson5.html'">L5 实验探究</button>
+    <button class="nav-btn" onclick="location.href='lesson6.html'">L6 成果展示</button>
+  </div>
+  <div class="progress-mini"></div>
+</nav>
+
+<div class="page">
+  <!-- Hero -->
+  <div class="hero animate">
+    <h1>Lesson 1: Context Introduction & Problem Definition</h1>
+    <p class="subtitle">第1课时：<span class="cn">情境导入与问题定义</span></p>
+    <div class="meta">
+      <span>⏱ 45 min</span>
+      <span>📋 Lesson Type: Inquiry Launch</span>
+      <span>👥 Group Work</span>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- ═══ Phase 1: Hook ═══ -->
+    <div class="section animate delay-1">
+      <div class="section-header">
+        <div class="icon">🎬</div>
+        <h2>Phase 1: The Hook — 情境导入 <span class="badge">10 min</span></h2>
+      </div>
+
+      <!-- Video: How China's Power Grid Works -->
+      <div class="card-static">
+        <h3 style="font-size:15px;margin-bottom:10px;">📺 Science Video: 中国电网是如何运作的？</h3>
+        <div class="video-wrap">
+          <div class="video-placeholder" onclick="this.parentElement.innerHTML='<iframe src=\'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1\' allowfullscreen allow=\'autoplay\'></iframe>'">
+            <div class="play">▶</div>
+            <span>Click to play — 中国电网科普视频</span>
+          </div>
+        </div>
+        <p style="font-size:12px;color:var(--text3);margin-top:8px;">📌 <strong>Watch for:</strong> How does electricity travel from a power plant to your home? What is a transformer?</p>
+        <p><span class="cn">注意观察：电能是如何从发电厂到达你家的？变压器是什么？</span></p>
+      </div>
+
+      <!-- Science Image: Power Grid -->
+      <div class="img-card animate delay-2">
+        <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=900&q=80" alt="Power lines at sunset" loading="lazy">
+        <div class="caption">Power transmission lines — the backbone of the national grid 电力传输线——国家电网的骨干</div>
+      </div>
+
+      <!-- The Story -->
+      <div class="card open animate delay-3">
+        <div class="card-head"><h3>🚗 The Story That Started It All</h3><div class="arrow">▼</div></div>
+        <div class="card-body">
+          <div class="highlight yellow">
+            <strong>📖 Real-life story:</strong><br>
+            Last Saturday, I drove my EV to a shopping mall's charging station. There was only one car charging when I arrived. The screen showed <strong>55 kW</strong> — great, I'd be done in about 40 minutes.<br><br>
+            But 15 minutes later, another car plugged in. Suddenly, my charging power dropped to <strong>38 kW</strong>! And the transformer nearby started making a loud buzzing sound...<br><br>
+            <span class="cn">上周六我去商场充电站，本来55kW充得好好的，另一辆车来了之后我的功率突然掉到38kW！旁边的变压器还开始嗡嗡响……</span>
+          </div>
+
+          <table>
+            <tr><th>Time</th><th>Event</th><th>Power</th><th>Est. Time</th></tr>
+            <tr><td>14:00</td><td>Only me charging 🚗</td><td><strong style="color:var(--accent3)">55 kW</strong></td><td>40 min</td></tr>
+            <tr><td>14:15</td><td>Another car arrived 🚗🚗</td><td>—</td><td>—</td></tr>
+            <tr><td>14:16</td><td>My power dropped! 😱</td><td><strong style="color:var(--warn)">38 kW</strong> / 42 kW (other)</td><td>58 min</td></tr>
+            <tr><td>14:17</td><td>Transformer buzzing 🔊</td><td>Total: 80 kW</td><td>—</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Phase 2: Knowledge Background ═══ -->
+    <div class="section animate delay-2">
+      <div class="section-header">
+        <div class="icon">🏭</div>
+        <h2>Phase 2: Knowledge Background — 知识背景 <span class="badge">10 min</span></h2>
+      </div>
+
+      <div class="card open">
+        <div class="card-head"><h3>⚡ China's Power Grid Hierarchy</h3><div class="arrow">▼</div></div>
+        <div class="card-body">
+          <div class="highlight">
+            <strong>Power Supply Chain / 供电链条：</strong><br><br>
+            🏭 <strong>Power Plant 发电厂</strong> → generates electricity<br>
+            ⬆️ <strong>Ultra-High Voltage 特高压</strong> (500-1000 kV) → long-distance transmission<br>
+            🏢 <strong>Regional Substation 区域变电站</strong> (220 kV)<br>
+            🏙️ <strong>City Distribution 城市配电</strong> (110 kV / 35 kV)<br>
+            🏘️ <strong>Community Transformer 社区变压器</strong> (10 kV → 380V/220V)<br>
+            🏠 <strong>User 用户</strong> — your home, the charging station
+          </div>
+
+          <div class="highlight green">
+            <strong>🔑 Key Concept: Transformer Capacity / 变压器容量</strong><br>
+            Every community has a <strong>distribution transformer</strong> (箱式变压器) with <strong>limited capacity</strong>:<br>
+            Common sizes: <strong>315 kVA</strong> / <strong>500 kVA</strong> / <strong>630 kVA</strong><br><br>
+            <span class="cn">就像小区的总水表——它有最大流量限制！变压器容量就是"电的流量限制"。</span>
+          </div>
+
+          <div class="img-card">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=900&q=80" alt="Electrical transformer" loading="lazy">
+            <div class="caption">Distribution transformer — the bottleneck of every charging station 配电变压器——每个充电站的瓶颈</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>🔌 Why Does Power Drop? 初步猜想</h3><div class="arrow">▼</div></div>
+        <div class="card-body">
+          <p>Before learning Kirchhoff's Laws, let's make some <strong>initial guesses</strong>:</p>
+          <div class="highlight">
+            <strong>Possible reasons / 可能的原因：</strong>
+            <ul>
+              <li>The transformer has a <strong>maximum current limit</strong> — when two cars draw current, each gets less</li>
+              <li>The wires have <strong>resistance</strong> — more current = more voltage drop = less power at each pile</li>
+              <li>The charging station has a <strong>power management system</strong> that splits available power</li>
+            </ul>
+          </div>
+          <p><span class="cn">在学基尔霍夫定律之前，先做出你的初步猜想——这些猜想会在后续课程中被验证或推翻！</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Phase 3: Group Discussion ═══ -->
+    <div class="section animate delay-3">
+      <div class="section-header">
+        <div class="icon">💬</div>
+        <h2>Phase 3: Group Discussion — 小组讨论 <span class="badge">10 min</span></h2>
+      </div>
+
+      <div class="discussion">
+        <h4>💬 Group Discussion Questions / 小组讨论题</h4>
+        <p style="font-size:12px;color:var(--text3);margin-bottom:12px;">Work in groups of 4. Discuss and record your ideas.</p>
+        <ul class="questions">
+          <li><span class="q-num">1</span> Who decides the charging power — the charging pile or the power grid?</li>
+          <li><span class="q-num">2</span> Why did my power drop when another car arrived?</li>
+          <li><span class="q-num">3</span> Why did the transformer start making noise?</li>
+          <li><span class="q-num">4</span> If you were the designer, how would you solve this problem?</li>
+        </ul>
+      </div>
+
+      <div class="task-box">
+        <h4>📝 Group Record / 小组记录</h4>
+        <textarea data-save-id="l1-group-notes" placeholder="Record your group's discussion here...&#10;记录你们小组的讨论结果……"></textarea>
+      </div>
+    </div>
+
+    <!-- ═══ Phase 4: Personal Task ═══ -->
+    <div class="section animate delay-4">
+      <div class="section-header">
+        <div class="icon">🎯</div>
+        <h2>Phase 4: Individual Task — 个人任务 <span class="badge">10 min</span></h2>
+      </div>
+
+      <div class="card open">
+        <div class="card-head"><h3>🎯 Your Mission / 你的任务</h3><div class="arrow">▼</div></div>
+        <div class="card-body">
+          <div class="highlight green">
+            <strong>Driving Question / 驱动问题：</strong><br><br>
+            As a team of electrical engineering consultants, how would you design a charging station circuit that ensures safe and efficient charging for multiple cars simultaneously?<br><br>
+            <span class="cn">作为电气工程咨询团队，你将如何设计充电站电路，确保多辆车同时安全高效地充电？</span>
+          </div>
+
+          <p><strong>Your role in the team / 你在团队中的角色：</strong></p>
+          <table>
+            <tr><th>Role</th><th>Responsibility</th></tr>
+            <tr><td>👑 Team Leader 组长</td><td>Organise discussion, manage time, ensure everyone contributes</td></tr>
+            <tr><td>🔢 Calculator 计算员</td><td>Lead calculations, check equations, verify results</td></tr>
+            <tr><td>📋 Recorder 记录员</td><td>Document decisions, data, and reasoning</td></tr>
+            <tr><td>🎤 Presenter 汇报员</td><td>Present findings to the class</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="task-box">
+        <h4>📝 My Role & Initial Thoughts / 我的角色与初步想法</h4>
+        <p style="font-size:12px;color:var(--text3);">What role do you want to take? What's your first idea about the problem?</p>
+        <textarea data-save-id="l1-my-role" placeholder="My role: _______&#10;&#10;My initial idea about why power drops:&#10;我对功率下降的初步想法："></textarea>
+      </div>
+    </div>
+
+    <!-- ═══ Phase 5: Quick Quiz ═══ -->
+    <div class="section animate delay-5">
+      <div class="section-header">
+        <div class="icon">🧠</div>
+        <h2>Phase 5: Quick Check — 快速检测 <span class="badge">5 min</span></h2>
+      </div>
+
+      <div class="quiz-box">
+        <h4>Q1: What limits the total power a charging station can deliver?</h4>
+        <p class="q">什么限制了充电站能提供的总功率？</p>
+        <ul class="quiz-options">
+          <li onclick="selectOption(this, false)">A. The number of charging piles 充电桩数量</li>
+          <li onclick="selectOption(this, true)" data-correct="true">B. The transformer capacity 变压器容量</li>
+          <li onclick="selectOption(this, false)">C. The size of the cars 汽车的大小</li>
+          <li onclick="selectOption(this, false)">D. The weather 天气</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-box">
+        <h4>Q2: When more devices share the same power supply, each gets ____ power.</h4>
+        <p class="q">当更多设备共享同一电源时，每个设备获得的功率____。</p>
+        <ul class="quiz-options">
+          <li onclick="selectOption(this, true)" data-correct="true">A. Less 更少</li>
+          <li onclick="selectOption(this, false)">B. More 更多</li>
+          <li onclick="selectOption(this, false)">C. The same 相同</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+
+    <!-- ═══ Homework ═══ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon">📚</div>
+        <h2>Homework — 课后作业</h2>
+      </div>
+
+      <div class="tabs-container">
+        <div class="tabs">
+          <button class="tab-btn active" id="tab-l1h1" onclick="switchTab('tab-l1h1')">Level 1 基础</button>
+          <button class="tab-btn" id="tab-l1h2" onclick="switchTab('tab-l1h2')">Level 2 提高</button>
+          <button class="tab-btn" id="tab-l1h3" onclick="switchTab('tab-l1h3')">Level 3 拓展</button>
+        </div>
+
+        <div class="tab-pane active" id="pane-l1h1">
+          <div class="card-static">
+            <h4 style="margin-bottom:10px;">Level 1 — Conceptual (Required / 必做)</h4>
+            <ol>
+              <li>What is a distribution transformer? Where can you find one in your community?</li>
+              <li>Why does a transformer buzz louder when load increases?</li>
+              <li>Explain: why can't a transformer supply unlimited power?</li>
+              <li>Draw the power supply hierarchy diagram from memory.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="pane-l1h2">
+          <div class="card-static">
+            <h4 style="margin-bottom:10px;">Level 2 — Application (Encouraged / 推荐)</h4>
+            <ol>
+              <li>Find your community's transformer capacity. (Look for the label on the box!)</li>
+              <li>List 5 high-power appliances at home with their power ratings.</li>
+              <li>Calculate total power if all 5 run simultaneously.</li>
+              <li>Describe a "power trip" experience and explain its cause.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="pane-l1h3">
+          <div class="card-static">
+            <h4 style="margin-bottom:10px;">Level 3 — Extension (Optional / 选做)</h4>
+            <ol>
+              <li>Explain "power shortage" during summer peak hours at the national grid level. (150 words)</li>
+              <li>What challenges does "West-to-East Power Transmission" (西电东送) create?</li>
+              <li>If you were the mayor, what EV charging policies would you make for your city?</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="page-footer">
+    <p>Prepared by HaiClaw for Tristan &nbsp;|&nbsp; AS/A Level Physics PBL &nbsp;|&nbsp; Kirchhoff's Laws</p>
+    <p style="margin-top:4px;">
+      <a href="index.html" style="color:var(--accent);text-decoration:none;">← Back to Overview</a>
+      &nbsp;&nbsp;|&nbsp;&nbsp;
+      <a href="lesson2.html" style="color:var(--accent);text-decoration:none;">Next: Lesson 2 →</a>
+    </p>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

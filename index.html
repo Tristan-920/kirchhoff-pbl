@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EV Charging PBL — Kirchhoff's Laws</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* Index-specific styles */
+  .hero-banner {
+    text-align:center;
+    padding:80px 24px 50px;
+    position:relative;
+    background: radial-gradient(ellipse at center top, rgba(0,212,255,.08) 0%, transparent 60%);
+  }
+  .hero-banner h1 {
+    font-size:clamp(28px, 5vw, 48px);
+    font-weight:800;
+    background:linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent2) 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    margin-bottom:12px;
+  }
+  .hero-banner .subtitle {
+    font-size:clamp(15px, 2.5vw, 20px);
+    color:var(--text2);
+  }
+  .hero-banner .subtitle .cn { color:var(--accent2); }
+  .hero-banner .meta {
+    display:inline-flex; gap:16px; margin-top:20px;
+    padding:10px 24px; border-radius:24px;
+    background:var(--glow); border:1px solid rgba(0,212,255,.1);
+    font-size:13px; color:var(--text2);
+  }
+
+  /* Lesson Cards Grid */
+  .lessons-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap:16px;
+    margin:30px 0;
+  }
+  .lesson-card {
+    background:var(--card);
+    border:1px solid rgba(0,212,255,.06);
+    border-radius:var(--radius);
+    padding:24px;
+    text-decoration:none;
+    color:var(--text);
+    transition:all .3s;
+    display:flex;
+    flex-direction:column;
+    position:relative;
+    overflow:hidden;
+  }
+  .lesson-card::before {
+    content:'';
+    position:absolute; top:0; left:0; right:0;
+    height:3px;
+    background:linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity:0;
+    transition:opacity .3s;
+  }
+  .lesson-card:hover {
+    border-color:rgba(0,212,255,.2);
+    box-shadow:var(--shadow-glow);
+    transform:translateY(-4px);
+  }
+  .lesson-card:hover::before { opacity:1; }
+  .lesson-card .num {
+    font-size:32px; font-weight:800;
+    background:linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    margin-bottom:12px;
+  }
+  .lesson-card h3 { font-size:16px; font-weight:600; margin-bottom:6px; }
+  .lesson-card .cn-title { font-size:13px; color:var(--accent2); margin-bottom:10px; }
+  .lesson-card p { font-size:13px; color:var(--text2); line-height:1.7; flex:1; }
+  .lesson-card .tags { display:flex; gap:6px; margin-top:12px; flex-wrap:wrap; }
+  .lesson-card .tag {
+    font-size:10px; padding:3px 8px; border-radius:4px;
+    background:var(--glow); color:var(--accent);
+    font-weight:500;
+  }
+  .lesson-card .arrow-right {
+    position:absolute; bottom:20px; right:20px;
+    width:28px; height:28px; border-radius:50%;
+    background:var(--glow2); color:var(--accent);
+    display:flex; align-items:center; justify-content:center;
+    font-size:14px;
+    transition:all .3s;
+  }
+  .lesson-card:hover .arrow-right { background:var(--accent); color:#fff; }
+
+  /* Progress tracker */
+  .progress-section {
+    background:var(--card);
+    border:1px solid rgba(0,212,255,.08);
+    border-radius:var(--radius);
+    padding:24px;
+    margin:30px 0;
+  }
+  .progress-section h3 { font-size:16px; margin-bottom:16px; }
+  .progress-item {
+    display:flex; align-items:center; gap:12px;
+    padding:10px 0;
+    border-bottom:1px solid rgba(255,255,255,.04);
+  }
+  .progress-item:last-child { border-bottom:none; }
+  .progress-item .check {
+    width:24px; height:24px; border-radius:50%;
+    border:2px solid var(--text3);
+    display:flex; align-items:center; justify-content:center;
+    font-size:12px; cursor:pointer;
+    transition:all .2s;
+  }
+  .progress-item .check.done {
+    border-color:var(--accent3);
+    background:var(--accent3);
+    color:#000;
+  }
+  .progress-item span { font-size:14px; color:var(--text2); }
+
+  /* Key concepts */
+  .concepts {
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap:12px;
+    margin:20px 0;
+  }
+  .concept-chip {
+    background:var(--bg2);
+    border:1px solid rgba(0,212,255,.08);
+    border-radius:var(--radius-sm);
+    padding:14px 16px;
+    text-align:center;
+    font-size:13px;
+    color:var(--text2);
+    transition:all .2s;
+  }
+  .concept-chip:hover {
+    border-color:rgba(0,212,255,.2);
+    color:var(--accent);
+  }
+  .concept-chip .icon { font-size:24px; display:block; margin-bottom:6px; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">⚡ Kirchhoff PBL</div>
+  <div class="nav-center">
+    <button class="nav-btn active">Overview</button>
+    <button class="nav-btn" onclick="location.href='lesson1.html'">L1</button>
+    <button class="nav-btn" onclick="location.href='lesson2.html'">L2</button>
+    <button class="nav-btn" onclick="location.href='lesson3.html'">L3</button>
+    <button class="nav-btn" onclick="location.href='lesson4.html'">L4</button>
+    <button class="nav-btn" onclick="location.href='lesson5.html'">L5</button>
+    <button class="nav-btn" onclick="location.href='lesson6.html'">L6</button>
+  </div>
+  <div class="progress-mini"></div>
+</nav>
+
+<div class="page">
+  <div class="hero-banner">
+    <h1>Kirchhoff's Laws in Action</h1>
+    <p class="subtitle">基尔霍夫定律的应用 — <span class="cn">电动车充电站功率之谜</span></p>
+    <div class="meta">
+      <span>📚 AS/A Level Physics (9702)</span>
+      <span>👥 Grade 11</span>
+      <span>⏱ 6 Lessons × 45 min</span>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- Course Overview -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon">🎯</div>
+        <h2>Course Overview — 课程总览</h2>
+      </div>
+
+      <div class="highlight">
+        <strong>Driving Question / 驱动问题：</strong><br>
+        As a team of electrical engineering consultants, how would you design a charging station circuit that ensures safe and efficient charging for multiple cars simultaneously?<br><br>
+        <span class="cn">作为电气工程咨询团队，你将如何设计充电站电路，确保多辆车同时安全高效地充电？</span>
+      </div>
+    </div>
+
+    <!-- Lessons Grid -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon">📖</div>
+        <h2>Lessons — 课时导航</h2>
+      </div>
+
+      <div class="lessons-grid">
+        <a href="lesson1.html" class="lesson-card">
+          <div class="num">01</div>
+          <h3>Context Introduction & Problem Definition</h3>
+          <div class="cn-title">情境导入与问题定义</div>
+          <p>Explore the real-world scenario: why does EV charging power drop when another car arrives? Learn about China's power grid hierarchy and transformer capacity.</p>
+          <div class="tags">
+            <span class="tag">🎬 Video</span>
+            <span class="tag">💬 Discussion</span>
+            <span class="tag">🎯 Role Assignment</span>
+          </div>
+          <div class="arrow-right">→</div>
+        </a>
+
+        <a href="lesson2.html" class="lesson-card">
+          <div class="num">02</div>
+          <h3>Knowledge Construction — Kirchhoff's Laws</h3>
+          <div class="cn-title">知识建构 — 基尔霍夫定律</div>
+          <p>Learn KCL (current law) and KVL (voltage law) through hands-on experiments. Understand nodes, branches, and loops. Calculate charging times.</p>
+          <div class="tags">
+            <span class="tag">🔬 Experiment</span>
+            <span class="tag">📐 Theory</span>
+            <span class="tag">⏱ Calculations</span>
+          </div>
+          <div class="arrow-right">→</div>
+        </a>
+
+        <a href="lesson3.html" class="lesson-card">
+          <div class="num">03</div>
+          <h3>Skill Training — Applying Kirchhoff's Laws</h3>
+          <div class="cn-title">技能训练 — 基尔霍夫定律的应用</div>
+          <p>Master the 5-step problem-solving method. Solve the core two-loop circuit example that explains "one car = high power, two cars = low power."</p>
+          <div class="tags">
+            <span class="tag">🧮 Problem Solving</span>
+            <span class="tag">🔥 Core Example</span>
+            <span class="tag">👥 Group Practice</span>
+          </div>
+          <div class="arrow-right">→</div>
+        </a>
+
+        <a href="lesson4.html" class="lesson-card">
+          <div class="num">04</div>
+          <h3>Circuit Modelling & Design</h3>
+          <div class="cn-title">电路建模与方案设计</div>
+          <p>Design a 3-pile charging station circuit. Choose wire specifications, calculate costs, solve the 3-loop circuit, and evaluate your design.</p>
+          <div class="tags">
+            <span class="tag">🏗️ Design Project</span>
+            <span class="tag">💰 Cost Analysis</span>
+            <span class="tag">📝 Summary</span>
+          </div>
+          <div class="arrow-right">→</div>
+        </a>
+
+        <a href="lesson5.html" class="lesson-card">
+          <div class="num">05</div>
+          <h3>Experimental Investigation — Paper 3 Q1</h3>
+          <div class="cn-title">实验探究 — Paper 3 Q1 风格</div>
+          <p>Investigate P = k/(1+an)². Linearise to straight-line form. Plot with error bars. Determine constants from gradient and intercept. Peer review.</p>
+          <div class="tags">
+            <span class="tag">📊 Graph Analysis</span>
+            <span class="tag">📝 Exam Style</span>
+            <span class="tag">👀 Peer Review</span>
+          </div>
+          <div class="arrow-right">→</div>
+        </a>
+
+        <a href="lesson6.html" class="lesson-card">
+          <div class="num">06</div>
+          <h3>Presentation, Evaluation & Reflection</h3>
+          <div class="cn-title">成果展示、评价与反思</div>
+          <p>Present your group's findings. Evaluate peers using the rubric. Reflect on your learning journey. Complete the final challenge.</p>
+          <div class="tags">
+            <span class="tag">🎤 Presentation</span>
+            <span class="tag">⭐ Evaluation</span>
+            <span class="tag">🪞 Reflection</span>
+          </div>
+          <div class="arrow-right">→</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Key Concepts -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon">🔑</div>
+        <h2>Key Concepts — 核心概念</h2>
+      </div>
+
+      <div class="concepts">
+        <div class="concept-chip"><span class="icon">📐</span>KCL<br>∑I<sub>in</sub> = ∑I<sub>out</sub></div>
+        <div class="concept-chip"><span class="icon">⚡</span>KVL<br>∑V = 0</div>
+        <div class="concept-chip"><span class="icon">🔌</span>Ohm's Law<br>V = IR</div>
+        <div class="concept-chip"><span class="icon">💡</span>Power<br>P = VI = I²R</div>
+        <div class="concept-chip"><span class="icon">🔗</span>Series & Parallel</div>
+        <div class="concept-chip"><span class="icon">🔋</span>EMF & r</div>
+        <div class="concept-chip"><span class="icon">📊</span>Linearisation</div>
+        <div class="concept-chip"><span class="icon">📏</span>Uncertainty</div>
+      </div>
+    </div>
+
+    <!-- Progress Tracker -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon">📈</div>
+        <h2>Your Progress — 学习进度</h2>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-item">
+          <div class="check" onclick="this.classList.toggle('done'); this.textContent = this.classList.contains('done') ? '✓' : ''" data-key="p1"></div>
+          <span>Lesson 1: Context & Problem — 情境导入</span>
+        </div>
+        <div class="progress-item">
+          <div class="check" onclick="this.classList.toggle('done'); this.textContent = this.classList.contains('done') ? '✓' : ''" data-key="p2"></div>
+          <span>Lesson 2: KCL & KVL — 基尔霍夫定律</span>
+        </div>
+        <div class="progress-item">
+          <div class="check" onclick="this.classList.toggle('done'); this.textContent = this.classList.contains('done') ? '✓' : ''" data-key="p3"></div>
+          <span>Lesson 3: Skill Training — 技能训练</span>
+        </div>
+        <div class="progress-item">
+          <div class="check" onclick="this.classList.toggle('done'); this.textContent = this.classList.contains('done') ? '✓' : ''" data-key="p4"></div>
+          <span>Lesson 4: Circuit Design — 电路设计</span>
+        </div>
+        <div class="progress-item">
+          <div class="check" onclick="this.classList.toggle('done'); this.textContent = this.classList.contains('done') ? '✓' : ''" data-key="p5"></div>
+          <span>Lesson 5: Experiment — 实验探究</span>
+        </div>
+        <div class="progress-item">
+          <div class="check" onclick="this.classList.toggle('done'); this.textContent = this.classList.contains('done') ? '✓' : ''" data-key="p6"></div>
+          <span>Lesson 6: Presentation — 成果展示</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <p>Prepared by HaiClaw for Tristan &nbsp;|&nbsp; AS/A Level Physics (9702) PBL</p>
+    <p style="margin-top:4px;">基尔霍夫定律的应用 — 电动车充电站功率之谜</p>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+// Save/load progress
+document.querySelectorAll('.check').forEach(el => {
+  const key = el.dataset.key;
+  if (localStorage.getItem('pbl-' + key)) {
+    el.classList.add('done');
+    el.textContent = '✓';
+  }
+  el.addEventListener('click', () => {
+    localStorage.setItem('pbl-' + key, el.classList.contains('done') ? '1' : '0');
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 5 — Experiment | EV Charging PBL</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">⚡ Kirchhoff PBL</div>
+  <div class="nav-center">
+    <button class="nav-btn" onclick="location.href='index.html'">Overview</button>
+    <button class="nav-btn" onclick="location.href='lesson1.html'">L1</button>
+    <button class="nav-btn" onclick="location.href='lesson2.html'">L2</button>
+    <button class="nav-btn" onclick="location.href='lesson3.html'">L3</button>
+    <button class="nav-btn" onclick="location.href='lesson4.html'">L4</button>
+    <button class="nav-btn active">L5 实验探究</button>
+    <button class="nav-btn" onclick="location.href='lesson6.html'">L6</button>
+  </div>
+  <div class="progress-mini"></div>
+</nav>
+
+<div class="page">
+  <div class="hero animate">
+    <h1>Lesson 5: Experimental Investigation</h1>
+    <p class="subtitle">第5课时：<span class="cn">实验探究 — Paper 3 Q1 风格</span></p>
+    <div class="meta">
+      <span>⏱ 45 min</span>
+      <span>📊 Experiment + Analysis</span>
+      <span>👤 Individual</span>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- ═══ Phase 1: Experiment Intro ═══ -->
+    <div class="section animate delay-1">
+      <div class="section-header">
+        <div class="icon">🔬</div>
+        <h2>Phase 1: Experiment Introduction <span class="badge">5 min</span></h2>
+      </div>
+
+      <div class="card open">
+        <div class="card-head"><h3>What We're Investigating</h3><div class="arrow">▼</div></div>
+        <div class="card-body">
+          <p>A student investigates the relationship between the <strong>power delivered to a single load</strong> and the <strong>number of identical loads</strong> connected in parallel to the same power supply — modelling an EV charging station.</p>
+
+          <div class="highlight">
+            <strong>Circuit setup:</strong><br>
+            • Power supply: E = 6.0 V with internal resistance r<br>
+            • Each load: R = 10.0 Ω (identical)<br>
+            • Vary n = 1, 2, 3, 4, 5 loads in parallel<br>
+            • For each n, measure current I through ONE load<br>
+            • Calculate P = I²R
+          </div>
+
+          <div class="img-card">
+            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=900&q=80" alt="Physics lab experiment" loading="lazy">
+            <div class="caption">Circuit experiment — measuring current and voltage in parallel circuits</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Phase 2: Theory ═══ -->
+    <div class="section animate delay-2">
+      <div class="section-header">
+        <div class="icon">📐</div>
+        <h2>Phase 2: Theory — Linearisation <span class="badge">8 min</span></h2>
+      </div>
+
+      <div class="card open">
+        <div class="card-head"><h3>The Relationship & Linearisation</h3><div class="arrow">▼</div></div>
+        <div class="card-body">
+          <p>It is suggested that P and n are related by:</p>
+          <div class="formula">P = k / (1 + a·n)²</div>
+
+          <p><strong>Why can't we verify this by plotting P against n directly?</strong></p>
+          <div class="highlight">
+            Because P vs n gives a <strong>curve</strong>, not a straight line. We can't easily determine k and a from a curve. We need to <strong>linearise</strong> — rearrange into the form y = mx + c.
+          </div>
+
+          <p><strong>Rearranging:</strong></p>
+          <div class="formula">√P = √k / (1 + a·n)</div>
+          <div class="formula">1/√P = (1 + a·n) / √k</div>
+          <div class="formula" style="background:var(--glow2);border-color:var(--accent);">1/√P = (a/√k)·n + 1/√k</div>
+
+          <p>This is <strong>y = mx + c</strong> where:</p>
+          <table>
+            <tr><th>Graph Element</th><th>Expression</th></tr>
+            <tr><td>y-axis</td><td>1/√P</td></tr>
+            <tr><td>x-axis</td><td>n</td></tr>
+            <tr><td>Gradient m</td><td>a/√k</td></tr>
+            <tr><td>y-intercept c</td><td>1/√k</td></tr>
+          </table>
+
+          <div class="highlight green">
+            <strong>💡 Key skill for Paper 3:</strong> Being able to linearise an equation and identify what to plot is one of the most important skills in AS Physics experiments!
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>📺 Video: How to Linearise Equations</h3><div class="arrow">▼</div></div>
+        <div class="card-body">
+          <div class="video-wrap">
+            <div class="video-placeholder" onclick="this.parentElement.innerHTML='<iframe src=\'https://www.youtube.com/embed/videoseries?list=PL_linearisation_example&autoplay=1\' allowfullscreen allow=\'autoplay\'></iframe>'">
+              <div class="play">▶</div>
+              <span>Linearising equations for graph analysis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Phase 3: Experiment Paper ═══ -->
+    <div class="section animate delay-3">
+      <div class="section-header">
+        <div class="icon">📝</div>
+        <h2>Phase 3: Experiment Paper — 实验试卷 <span class="badge">20 min</span></h2>
+      </div>
+
+      <div class="card-static" style="border:2px solid rgba(0,212,255,.15);">
+        <div style="text-align:center;margin-bottom:16px;">
+          <h2 style="font-size:18px;color:var(--accent);">— EXPERIMENT PAPER —</h2>
+          <p style="font-size:13px;color:var(--text3);">[23 marks]</p>
+        </div>
+
+        <p><strong>1</strong> A student investigates the relationship between the power delivered to a single load and the number of identical loads connected in parallel to the same power supply.</p>
+
+        <p style="margin-top:12px;"><strong>(a)</strong> It is suggested that P and n are related by:</p>
+        <div class="formula">P = k / (1 + a·n)²</div>
+        <p>Explain why it is not possible to verify this by plotting P against n directly.</p>
+        <div class="answer" style="margin-bottom:12px;"></div>
+
+        <p><strong>(b)</strong> The student takes readings of current I for different values of n:</p>
+        <table>
+          <tr><th>n</th><th>I / A</th><th>P / W</th></tr>
+          <tr><td>1</td><td>0.500</td><td>______</td></tr>
+          <tr><td>2</td><td>0.333</td><td>______</td></tr>
+          <tr><td>3</td><td>0.250</td><td>______</td></tr>
+          <tr><td>4</td><td>0.200</td><td>______</td></tr>
+          <tr><td>5</td><td>0.167</td><td>______</td></tr>
+        </table>
+        <p><strong>(b)(i)</strong> Calculate and record values of P / W. &nbsp; [1 mark]</p>
+        <p><strong>(b)(ii)</strong> The uncertainty in each current reading is ±0.005 A. Calculate the absolute uncertainty in P for n = 1. &nbsp; [2 marks]</p>
+
+        <p style="margin-top:12px;"><strong>(c)(i)</strong> Show that the equation can be rearranged to: 1/√P = (a/√k)·n + 1/√k &nbsp; [2 marks]</p>
+
+        <p><strong>(c)(ii)</strong> State which quantities to plot for a straight line. Give expressions for gradient and y-intercept. &nbsp; [2 marks]</p>
+
+        <p style="margin-top:12px;"><strong>(d)</strong> Plot 1/√P against n with error bars. Draw line of best fit and worst acceptable line. &nbsp; [6 marks]</p>
+
+        <p><strong>(e)</strong> Using your graph, determine values of k and a. Include units. &nbsp; [3 marks]</p>
+
+        <p><strong>(f)</strong> Manufacturer claims: at n=6, P ≥ 0.50 W. Predict P at n=6. Is the claim satisfied? &nbsp; [1 mark]</p>
+
+        <p style="margin-top:12px;"><strong>(g)</strong> State one source of uncertainty, suggest one improvement, and explain how heating of internal resistance would affect linearity. &nbsp; [4 marks]</p>
+
+        <p style="text-align:right;margin-top:16px;font-weight:700;">[Total: 23 marks]</p>
+      </div>
+    </div>
+
+    <!-- ═══ Phase 4: Group Discussion ═══ -->
+    <div class="section animate delay-4">
+      <div class="section-header">
+        <div class="icon">💬</div>
+        <h2>Phase 4: Peer Review — 同伴互评 <span class="badge">8 min</span></h2>
+      </div>
+
+      <div class="discussion">
+        <h4>💬 Swap papers with another group and review</h4>
+        <ul class="questions">
+          <li><span class="q-num">1</span>Are the P calculations correct? Check all 5 values.</li>
+          <li><span class="q-num">2</span>Is the linearisation shown correctly with all steps?</li>
+          <li><span class="q-num">3</span>Are the error bars drawn correctly?</li>
+          <li><span class="q-num">4</span>Do the calculated k and a values match the gradient and intercept?</li>
+        </ul>
+      </div>
+
+      <div class="task-box">
+        <h4>📝 Peer Review Notes / 互评笔记</h4>
+        <textarea data-save-id="l5-peer-review" placeholder="Group reviewed: ______&#10;&#10;Correct P values: ✓ / ✗&#10;Linearisation correct: ✓ / ✗&#10;Error bars correct: ✓ / ✗&#10;k and a correct: ✓ / ✗&#10;&#10;Suggestions for improvement:"></textarea>
+      </div>
+    </div>
+
+    <!-- ═══ Quick Quiz ═══ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon">🧠</div>
+        <h2>Quick Check</h2>
+      </div>
+
+      <div class="quiz-box">
+        <h4>Q1: Why do we linearise before plotting?</h4>
+        <p class="q">为什么画图中要先线性化？</p>
+        <ul class="quiz-options">
+          <li onclick="selectOption(this, false)">A. To make the graph look nicer</li>
+          <li onclick="selectOption(this, true)" data-correct="true">B. To obtain a straight line from which we can determine constants using gradient and intercept</li>
+          <li onclick="selectOption(this, false)">C. To reduce the number of data points needed</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-box">
+        <h4>Q2: If gradient = 0.315 and intercept = 0.317, what is k?</h4>
+        <p class="q">如果梯度=0.315，截距=0.317，k=?</p>
+        <ul class="quiz-options">
+          <li onclick="selectOption(this, false)">A. 3.16</li>
+          <li onclick="selectOption(this, true)" data-correct="true">B. 9.94 W</li>
+          <li onclick="selectOption(this, false)">C. 0.100</li>
+          <li onclick="selectOption(this, false)">D. 31.6</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+
+    <!-- ═══ Homework ═══ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon">📚</div>
+        <h2>Homework</h2>
+      </div>
+      <div class="tabs-container">
+        <div class="tabs">
+          <button class="tab-btn active" id="tab-l5h1" onclick="switchTab('tab-l5h1')">Level 1</button>
+          <button class="tab-btn" id="tab-l5h2" onclick="switchTab('tab-l5h2')">Level 2</button>
+          <button class="tab-btn" id="tab-l5h3" onclick="switchTab('tab-l5h3')">Level 3</button>
+        </div>
+        <div class="tab-pane active" id="pane-l5h1">
+          <div class="card-static">
+            <ol>
+              <li>Why do we need to linearise before plotting a graph?</li>
+              <li>What do the gradient and y-intercept represent in terms of k and a?</li>
+              <li>What is the difference between "line of best fit" and "worst acceptable line"?</li>
+              <li>Why do we add error bars to a graph?</li>
+            </ol>
+          </div>
+        </div>
+        <div class="tab-pane" id="pane-l5h2">
+          <div class="card-static">
+            <ol>
+              <li>Complete the experiment paper if not finished in class.</li>
+              <li>Different experiment: gradient = 0.45 ± 0.02, y-intercept = 0.20 ± 0.01. Calculate k and a with uncertainties.</li>
+              <li>Using those values, predict P when n = 4.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="tab-pane" id="pane-l5h3">
+          <div class="card-static">
+            <ol>
+              <li>If internal resistance r increases due to heating, how does the 1/√P vs n graph change? Sketch and explain.</li>
+              <li>Design an improved experiment with 3 specific improvements and explain the effect of each.</li>
+              <li>How could you test whether P = k/(1+an)² is correct vs P = k/(1+bn)³? What graph would you plot?</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <p><a href="lesson4.html" style="color:var(--accent);text-decoration:none;">← Lesson 4</a> &nbsp;|&nbsp; <a href="index.html" style="color:var(--accent);text-decoration:none;">Overview</a> &nbsp;|&nbsp; <a href="lesson6.html" style="color:var(--accent);text-decoration:none;">Lesson 6 →</a></p>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

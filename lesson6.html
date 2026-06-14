@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 6 — Presentation | EV Charging PBL</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">⚡ Kirchhoff PBL</div>
+  <div class="nav-center">
+    <button class="nav-btn" onclick="location.href='index.html'">Overview</button>
+    <button class="nav-btn" onclick="location.href='lesson1.html'">L1</button>
+    <button class="nav-btn" onclick="location.href='lesson2.html'">L2</button>
+    <button class="nav-btn" onclick="location.href='lesson3.html'">L3</button>
+    <button class="nav-btn" onclick="location.href='lesson4.html'">L4</button>
+    <button class="nav-btn" onclick="location.href='lesson5.html'">L5</button>
+    <button class="nav-btn active">L6 成果展示</button>
+  </div>
+  <div class="progress-mini"></div>
+</nav>
+
+<div class="page">
+  <div class="hero animate">
+    <h1>Lesson 6: Presentation, Evaluation & Reflection</h1>
+    <p class="subtitle">第6课时：<span class="cn">成果展示、评价与反思</span></p>
+    <div class="meta">
+      <span>⏱ 45 min</span>
+      <span>🎤 Presentations</span>
+      <span>📝 Reflection</span>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- ═══ Phase 1: Preparation ═══ -->
+    <div class="section animate delay-1">
+      <div class="section-header">
+        <div class="icon">📋</div>
+        <h2>Phase 1: Presentation Prep — 展示准备 <span class="badge">10 min</span></h2>
+      </div>
+
+      <div class="card open">
+        <div class="card-head"><h3>🎯 Presentation Checklist</h3><div class="arrow">▼</div></div>
+        <div class="card-body">
+          <p>Each group has <strong>5 minutes to present + 2 minutes Q&A</strong>. Make sure your presentation covers:</p>
+
+          <table>
+            <tr><th>#</th><th>Content / 内容</th><th>Key Points</th><th>Done?</th></tr>
+            <tr><td>1</td><td><strong>Phenomenon explanation</strong><br>现象解释</td><td>Why does power drop? Use KCL + KVL to explain.</td><td>☐</td></tr>
+            <tr><td>2</td><td><strong>Circuit model</strong><br>电路模型</td><td>Equivalent circuit diagram with all parameters labelled.</td><td>☐</td></tr>
+            <tr><td>3</td><td><strong>Calculations</strong><br>计算过程</td><td>Key equations, step-by-step solution, final results.</td><td>☐</td></tr>
+            <tr><td>4</td><td><strong>Experimental data</strong><br>实验数据</td><td>Calculated vs measured values, error analysis.</td><td>☐</td></tr>
+            <tr><td>5</td><td><strong>Design proposal</strong><br>设计方案</td><td>Wire choice, routing, cost, performance trade-offs.</td><td>☐</td></tr>
+            <tr><td>6</td><td><strong>Charging time</strong><br>充电时间</td><td>Compare times under different scenarios (1 car, 2 cars, 3 cars).</td><td>☐</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Presentation Timer -->
+      <div class="card-static">
+        <h3 style="font-size:15px;margin-bottom:10px;">⏱️ Presentation Timer / 展示计时器</h3>
+        <p style="margin-bottom:12px;">Use this timer during your presentation:</p>
+        <div class="timer-widget" id="present-timer" data-timer="5">
+          <span class="time">05:00</span>
+          <button class="start">▶</button>
+          <button class="reset">↺</button>
+        </div>
+      </div>
+
+      <div class="task-box">
+        <h4>📝 Group Presentation Notes / 小组展示笔记</h4>
+        <textarea data-save-id="l6-presentation" placeholder="Presenter: ______&#10;&#10;Opening: Today we will explain why...&#10;&#10;Key findings:&#10;1. &#10;2. &#10;3. &#10;&#10;Our design recommendation:&#10;&#10;Conclusion:"></textarea>
+      </div>
+    </div>
+
+    <!-- ═══ Phase 2: Peer Evaluation ═══ -->
+    <div class="section animate delay-2">
+      <div class="section-header">
+        <div class="icon">⭐</div>
+        <h2>Phase 2: Peer Evaluation — 同伴评价 <span class="badge">15 min</span></h2>
+      </div>
+
+      <div class="card-static">
+        <h3 style="font-size:15px;margin-bottom:10px;">📊 Evaluation Rubric / 评价量表</h3>
+        <p>After each group presents, rate them on the following criteria (1-5 points each):</p>
+
+        <table>
+          <tr><th>Criteria / 标准</th><th>1 ⭐</th><th>2 ⭐⭐</th><th>3 ⭐⭐⭐</th><th>4 ⭐⭐⭐⭐</th><th>5 ⭐⭐⭐⭐⭐</th><th>Your Score</th></tr>
+          <tr><td><strong>Physics accuracy</strong><br>物理准确性</td><td>Major errors</td><td>Some errors</td><td>Mostly correct</td><td>All correct</td><td>Exceptional</td><td>__ / 5</td></tr>
+          <tr><td><strong>Use of KCL/KVL</strong><br>定律应用</td><td>Not used</td><td>Used incorrectly</td><td>Used partially</td><td>Used correctly</td><td>Elegant use</td><td>__ / 5</td></tr>
+          <tr><td><strong>Calculations</strong><br>计算过程</td><td>No working shown</td><td>Errors in working</td><td>Mostly correct</td><td>All correct</td><td>Clear & thorough</td><td>__ / 5</td></tr>
+          <tr><td><strong>Presentation clarity</strong><br>表达清晰度</td><td>Hard to follow</td><td>Some confusion</td><td>Mostly clear</td><td>Well organised</td><td>Engaging & clear</td><td>__ / 5</td></tr>
+          <tr><td><strong>Design quality</strong><br>设计质量</td><td>No design</td><td>Flawed design</td><td>Basic design</td><td>Good design</td><td>Innovative & practical</td><td>__ / 5</td></tr>
+        </table>
+
+        <div style="text-align:right;margin-top:12px;font-size:16px;">
+          <strong>Total: ______ / 25</strong>
+        </div>
+      </div>
+
+      <div class="task-box">
+        <h4>📝 Evaluation Notes / 评价笔记</h4>
+        <textarea data-save-id="l6-eval-notes" placeholder="Group 1:&#10;Score: __/25&#10;Strengths:&#10;Areas for improvement:&#10;&#10;Group 2:&#10;Score: __/25&#10;Strengths:&#10;Areas for improvement:&#10;&#10;Group 3:&#10;Score: __/25&#10;Strengths:&#10;Areas for improvement:"></textarea>
+      </div>
+    </div>
+
+    <!-- ═══ Phase 3: Individual Reflection ═══ -->
+    <div class="section animate delay-3">
+      <div class="section-header">
+        <div class="icon">🪞</div>
+        <h2>Phase 3: Individual Reflection — 个人反思 <span class="badge">10 min</span></h2>
+      </div>
+
+      <div class="card open">
+        <div class="card-head"><h3>📝 Reflect on Your Learning</h3><div class="arrow">▼</div></div>
+        <div class="card-body">
+          <p>Think about what you've learned over these 6 lessons. Answer the following questions honestly:</p>
+
+          <div class="discussion">
+            <h4>🪞 Self-Reflection Questions</h4>
+            <ul class="questions">
+              <li><span class="q-num">1</span>What was the most important thing you learned in this unit?</li>
+              <li><span class="q-num">2</span>What was the most challenging concept? How did you overcome it?</li>
+              <li><span class="q-num">3</span>How has your understanding of circuits changed from Lesson 1 to now?</li>
+              <li><span class="q-num">4</span>What skill (KCL, KVL, graphing, problem-solving) do you feel most confident about?</li>
+              <li><span class="q-num">5</span>What skill do you still need to practise?</li>
+              <li><span class="q-num">6</span>If you could redo one lesson, which would it be and what would you do differently?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-box">
+        <h4>📝 My Reflection / 我的反思</h4>
+        <textarea data-save-id="l6-reflection" placeholder="The most important thing I learned:&#10;&#10;The most challenging concept was...&#10;&#10;My understanding has changed from...to...&#10;&#10;I feel most confident about:&#10;&#10;I still need to practise:&#10;&#10;If I could redo one lesson..." style="min-height:150px;"></textarea>
+      </div>
+    </div>
+
+    <!-- ═══ Phase 4: Knowledge Summary ═══ -->
+    <div class="section animate delay-4">
+      <div class="section-header">
+        <div class="icon">📚</div>
+        <h2>Phase 4: Knowledge Summary — 知识总结 <span class="badge">5 min</span></h2>
+      </div>
+
+      <div class="card open">
+        <div class="card-head"><h3>📚 Everything We Learned — 6 Lessons Summary</h3><div class="arrow">▼</div></div>
+        <div class="card-body">
+          <div class="step-flow">
+            <div class="step">
+              <h4>Lesson 1: Context & Problem</h4>
+              <p>Real-world scenario: EV charging station. Understanding the power grid, transformer capacity, and the core contradiction (demand > supply).</p>
+            </div>
+            <div class="step">
+              <h4>Lesson 2: Kirchhoff's Laws</h4>
+              <p><strong>KCL:</strong> ∑I_in = ∑I_out — current conservation at nodes.<br><strong>KVL:</strong> ∑V = 0 — voltage around closed loops.<br>Charging time calculation: t = Capacity ÷ (Power × Efficiency).</p>
+            </div>
+            <div class="step">
+              <h4>Lesson 3: Skill Training</h4>
+              <p>5-step problem-solving method. Two-loop circuit analysis. The core insight: shared trunk resistance causes power drop.</p>
+            </div>
+            <div class="step">
+              <h4>Lesson 4: Circuit Design</h4>
+              <p>Designing a 3-pile charging station: wire selection, cost analysis, KCL+KVL for 3-loop circuit, performance evaluation.</p>
+            </div>
+            <div class="step">
+              <h4>Lesson 5: Experiment</h4>
+              <p>Paper 3 Q1 style: investigating P = k/(1+an)², linearisation to 1/√P vs n, graphing with error bars, determining constants.</p>
+            </div>
+            <div class="step">
+              <h4>Lesson 6: Presentation & Reflection</h4>
+              <p>Presenting findings, peer evaluation, self-reflection on learning journey.</p>
+            </div>
+          </div>
+
+          <div class="highlight green" style="margin-top:16px;">
+            <strong>🎓 Key Takeaways / 核心收获：</strong>
+            <ul>
+              <li>Kirchhoff's Laws are powerful tools for analysing any circuit — not just simple ones</li>
+              <li>Real-world problems often have trade-offs: cost vs. performance</li>
+              <li>Experimental physics requires careful measurement, linearisation, and error analysis</li>
+              <li>Working in teams brings diverse perspectives to problem-solving</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Final Quiz ═══ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon">🏆</div>
+        <h2>Final Challenge — 终极挑战</h2>
+      </div>
+
+      <div class="quiz-box">
+        <h4>🏆 Final Q1: Complete Circuit Analysis</h4>
+        <p class="q">A charging station has 3 piles. Trunk line = 0.15Ω. Each branch: 0.05Ω wire + 4.0Ω pile. Supply = 380V. If all 3 charge simultaneously, what is the total current?</p>
+        <ul class="quiz-options">
+          <li onclick="selectOption(this, false)">A. 55.2 A</li>
+          <li onclick="selectOption(this, false)">B. 68.4 A</li>
+          <li onclick="selectOption(this, true)" data-correct="true">C. 81.6 A</li>
+          <li onclick="selectOption(this, false)">D. 95.0 A</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-box">
+        <h4>🏆 Final Q2: Linearisation</h4>
+        <p class="q">If 1/√P vs n has gradient = 0.40 and y-intercept = 0.25, what is the value of a?</p>
+        <ul class="quiz-options">
+          <li onclick="selectOption(this, false)">A. 0.40</li>
+          <li onclick="selectOption(this, true)" data-correct="true">B. 1.60</li>
+          <li onclick="selectOption(this, false)">C. 0.25</li>
+          <li onclick="selectOption(this, false)">D. 6.40</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-box">
+        <h4>🏆 Final Q3: Wire Selection</h4>
+        <p class="q">For a 70m one-way run, which wire gives the lowest voltage drop?</p>
+        <ul class="quiz-options">
+          <li onclick="selectOption(this, false)">A. 10 mm²</li>
+          <li onclick="selectOption(this, false)">B. 16 mm²</li>
+          <li onclick="selectOption(this, true)" data-correct="true">C. 25 mm²</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+
+    <!-- ═══ Homework ═══ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon">📚</div>
+        <h2>Homework — 期末任务</h2>
+      </div>
+      <div class="tabs-container">
+        <div class="tabs">
+          <button class="tab-btn active" id="tab-l6h1" onclick="switchTab('tab-l6h1')">Final Task</button>
+          <button class="tab-btn" id="tab-l6h2" onclick="switchTab('tab-l6h2')">Extension</button>
+        </div>
+        <div class="tab-pane active" id="pane-l6h1">
+          <div class="card-static">
+            <h4 style="margin-bottom:10px;">📝 Final Individual Report (Required)</h4>
+            <p>Write a 500-word report covering:</p>
+            <ol>
+              <li>Explain the EV charging station power problem using physics principles</li>
+              <li>Describe how Kirchhoff's Laws help solve this problem</li>
+              <li>Summarise your group's design proposal and its justification</li>
+              <li>Reflect on what you learned and what you'd do differently</li>
+            </ol>
+          </div>
+        </div>
+        <div class="tab-pane" id="pane-l6h2">
+          <div class="card-static">
+            <h4 style="margin-bottom:10px;">🌟 Extension Challenge (Optional)</h4>
+            <ol>
+              <li>Research: How do real charging stations manage power distribution? (Look up "load balancing" and "smart charging".) Write 300 words.</li>
+              <li>Design a "smart charging" system that dynamically allocates power based on priority. Describe the algorithm in 200 words.</li>
+              <li>What if the charging station uses solar + grid? How would you model this dual-source circuit?</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <p><a href="lesson5.html" style="color:var(--accent);text-decoration:none;">← Lesson 5</a> &nbsp;|&nbsp; <a href="index.html" style="color:var(--accent);text-decoration:none;">Overview</a></p>
+    <p style="margin-top:8px;">🎉 Congratulations! You've completed the entire PBL unit!</p>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

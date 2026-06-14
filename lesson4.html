@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 4 — Circuit Design | EV Charging PBL</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">⚡ Kirchhoff PBL</div>
+  <div class="nav-center">
+    <button class="nav-btn" onclick="location.href='index.html'">Overview</button>
+    <button class="nav-btn" onclick="location.href='lesson1.html'">L1</button>
+    <button class="nav-btn" onclick="location.href='lesson2.html'">L2</button>
+    <button class="nav-btn" onclick="location.href='lesson3.html'">L3</button>
+    <button class="nav-btn active">L4 电路设计</button>
+    <button class="nav-btn" onclick="location.href='lesson5.html'">L5</button>
+    <button class="nav-btn" onclick="location.href='lesson6.html'">L6</button>
+  </div>
+  <div class="progress-mini"></div>
+</nav>
+
+<div class="page">
+  <div class="hero animate">
+    <h1>Lesson 4: Circuit Modelling & Design</h1>
+    <p class="subtitle">第4课时：<span class="cn">电路建模与方案设计</span></p>
+    <div class="meta">
+      <span>⏱ 45 min</span>
+      <span>🏗️ Design Project</span>
+      <span>👥 Group Work</span>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- ═══ Phase 1: Design Brief ═══ -->
+    <div class="section animate delay-1">
+      <div class="section-header">
+        <div class="icon">🏗️</div>
+        <h2>Phase 1: Design Brief — 设计任务 <span class="badge">5 min</span></h2>
+      </div>
+
+      <div class="card open">
+        <div class="card-head"><h3>🎯 Your Mission</h3><div class="arrow">▼</div></div>
+        <div class="card-body">
+          <div class="highlight green">
+            <strong>Design Challenge:</strong><br>
+            Your school plans to build <strong>3 charging piles</strong> in the teacher parking area. You are the design team — design the circuit!<br><br>
+            <span class="cn">学校计划在教师停车场建3个充电桩。你们是设计团队——请设计电路！</span>
+          </div>
+
+          <table>
+            <tr><th>Parameter / 参数</th><th>Value / 数值</th></tr>
+            <tr><td>Supply voltage 电源电压</td><td>380 V</td></tr>
+            <tr><td>Maximum current 最大电流</td><td>150 A</td></tr>
+            <tr><td>Each pile power 每个桩功率</td><td>30 kW → R ≈ 4.8 Ω</td></tr>
+            <tr><td>Distances 距离</td><td>P1: 30m &nbsp; P2: 50m &nbsp; P3: 70m</td></tr>
+            <tr><td>Copper ρ 铜线电阻率</td><td>0.0175 Ω·mm²/m</td></tr>
+          </table>
+
+          <p><strong>Wire options / 导线选项：</strong></p>
+          <table>
+            <tr><th>Cross-section / 截面积</th><th>Price / 价格</th><th>Resistance per meter</th></tr>
+            <tr><td>10 mm²</td><td>¥8/m</td><td>0.00175 Ω/m</td></tr>
+            <tr><td>16 mm²</td><td>¥13/m</td><td>0.00109 Ω/m</td></tr>
+            <tr><td>25 mm²</td><td>¥20/m</td><td>0.00070 Ω/m</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Science Image -->
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=900&q=80" alt="EV charging station" loading="lazy">
+        <div class="caption">A real EV charging station — your task is to design the internal circuit</div>
+      </div>
+    </div>
+
+    <!-- ═══ Phase 2: Group Discussion ═══ -->
+    <div class="section animate delay-2">
+      <div class="section-header">
+        <div class="icon">💬</div>
+        <h2>Phase 2: Design Discussion — 方案讨论 <span class="badge">8 min</span></h2>
+      </div>
+
+      <div class="discussion">
+        <h4>💬 Discuss as a Team</h4>
+        <ul class="questions">
+          <li><span class="q-num">1</span>Which wire specification will you choose? Why? (Consider: cost vs. performance)</li>
+          <li><span class="q-num">2</span>Should you use the same wire for all three piles, or different sizes?</li>
+          <li><span class="q-num">3</span>How will you route the cables? (Trunk line to each pile vs. individual lines from transformer)</li>
+          <li><span class="q-num">4</span>What happens if all 3 cars charge at full power simultaneously? Check: I_total ≤ 150A?</li>
+        </ul>
+      </div>
+
+      <div class="task-box">
+        <h4>📝 Group Design Notes / 小组设计笔记</h4>
+        <textarea data-save-id="l4-design-notes" placeholder="Our wire choice: ______ mm²&#10;Reason: &#10;&#10;Cable routing plan:&#10;&#10;Concerns:"></textarea>
+      </div>
+    </div>
+
+    <!-- ═══ Phase 3: Calculations ═══ -->
+    <div class="section animate delay-3">
+      <div class="section-header">
+        <div class="icon">🔢</div>
+        <h2>Phase 3: Calculations — 计算过程 <span class="badge">20 min</span></h2>
+      </div>
+
+      <div class="card open">
+        <div class="card-head"><h3>Step-by-Step Design Calculation</h3><div class="arrow">▼</div></div>
+        <div class="card-body">
+          <div class="step-flow">
+            <div class="step">
+              <h4>Step 1: Choose wire specification</h4>
+              <p>Select from 10mm² / 16mm² / 25mm²</p>
+            </div>
+            <div class="step">
+              <h4>Step 2: Calculate wire resistances</h4>
+              <div class="formula">R = ρL / S &nbsp; (remember: round-trip = 2 × distance)</div>
+              <table>
+                <tr><th>Pile</th><th>Distance</th><th>Round-trip</th><th>R_wire</th></tr>
+                <tr><td>P1</td><td>30m</td><td>60m</td><td>= ρ × 60 / S</td></tr>
+                <tr><td>P2</td><td>50m</td><td>100m</td><td>= ρ × 100 / S</td></tr>
+                <tr><td>P3</td><td>70m</td><td>140m</td><td>= ρ × 140 / S</td></tr>
+              </table>
+            </div>
+            <div class="step">
+              <h4>Step 3: Draw equivalent circuit</h4>
+              <p>On A3 paper, draw the full equivalent circuit with all resistances labelled.</p>
+            </div>
+            <div class="step">
+              <h4>Step 4: Set up KCL + KVL equations</h4>
+              <p>Write 1 KCL equation and 3 KVL equations.</p>
+            </div>
+            <div class="step">
+              <h4>Step 5: Solve and check</h4>
+              <p>Is I_total ≤ 150A? If not, your design needs a bigger transformer or thicker wires!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-box">
+        <h4>📝 Your Calculations / 你的计算</h4>
+        <textarea data-save-id="l4-calculations" placeholder="Wire choice: ______ mm²&#10;&#10;R₁ = &#10;R₂ = &#10;R₃ = &#10;&#10;KCL: I = &#10;&#10;KVL (1): &#10;KVL (2): &#10;KVL (3): &#10;&#10;I₁ = &nbsp; I₂ = &nbsp; I₃ = &nbsp; I_total = &#10;&#10;P₁ = &nbsp; P₂ = &nbsp; P₃ = &#10;&#10;Total wire cost: "></textarea>
+      </div>
+    </div>
+
+    <!-- ═══ Phase 4: Individual Task ═══ -->
+    <div class="section animate delay-4">
+      <div class="section-header">
+        <div class="icon">🎯</div>
+        <h2>Phase 4: Individual Reflection — 个人反思 <span class="badge">8 min</span></h2>
+      </div>
+
+      <div class="card-static">
+        <h4 style="margin-bottom:10px;">Design Summary (100 words)</h4>
+        <p>Write a brief summary of your group's design proposal:</p>
+        <ul>
+          <li>Which wire did you choose and why?</li>
+          <li>Does the design meet the 150A limit?</li>
+          <li>What is the total wire cost?</li>
+          <li>What trade-offs did you make?</li>
+        </ul>
+        <textarea data-save-id="l4-summary" placeholder="Our design uses ______ mm² wire for all three piles because...&#10;&#10;The total current when all 3 charge simultaneously is ______ A, which is within the 150A limit.&#10;&#10;The total wire cost is approximately ¥______.&#10;&#10;The main trade-off we made was..." style="min-height:120px;"></textarea>
+      </div>
+    </div>
+
+    <!-- ═══ Quick Quiz ═══ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon">🧠</div>
+        <h2>Quick Check</h2>
+      </div>
+
+      <div class="quiz-box">
+        <h4>Q1: Why does the farthest pile receive the lowest voltage?</h4>
+        <p class="q">为什么最远的充电桩电压最低？</p>
+        <ul class="quiz-options">
+          <li onclick="selectOption(this, false)">A. Because it has higher resistance pile</li>
+          <li onclick="selectOption(this, true)" data-correct="true">B. Because the longer wire has more resistance, creating a larger voltage drop (KVL)</li>
+          <li onclick="selectOption(this, false)">C. Because the transformer sends less power to far piles</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-box">
+        <h4>Q2: Wire resistance of 50m one-way, 16mm² copper?</h4>
+        <p class="q">50m单程，16mm²铜线的电阻？（注意往返距离）</p>
+        <ul class="quiz-options">
+          <li onclick="selectOption(this, false)">A. 0.055 Ω</li>
+          <li onclick="selectOption(this, true)" data-correct="true">B. 0.109 Ω</li>
+          <li onclick="selectOption(this, false)">C. 0.219 Ω</li>
+          <li onclick="selectOption(this, false)">D. 0.087 Ω</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+      </div>
+    </div>
+
+    <!-- ═══ Homework ═══ -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon">📚</div>
+        <h2>Homework</h2>
+      </div>
+      <div class="tabs-container">
+        <div class="tabs">
+          <button class="tab-btn active" id="tab-l4h1" onclick="switchTab('tab-l4h1')">Level 1</button>
+          <button class="tab-btn" id="tab-l4h2" onclick="switchTab('tab-l4h2')">Level 2</button>
+          <button class="tab-btn" id="tab-l4h3" onclick="switchTab('tab-l4h3')">Level 3</button>
+        </div>
+        <div class="tab-pane active" id="pane-l4h1">
+          <div class="card-static">
+            <ol>
+              <li>Why does the farthest pile receive the lowest voltage? (Use KVL to explain)</li>
+              <li>If you use thicker wire, what happens to voltage drop?</li>
+              <li>What are the pros and cons of using the thickest wire?</li>
+            </ol>
+          </div>
+        </div>
+        <div class="tab-pane" id="pane-l4h2">
+          <div class="card-static">
+            <p>Complete all calculations independently using <strong>16mm²</strong> wire.</p>
+            <ol>
+              <li>Calculate R₁, R₂, R₃.</li>
+              <li>Set up KCL + 3 KVL equations.</li>
+              <li>Solve for I, I₁, I₂, I₃.</li>
+              <li>Calculate P₁, P₂, P₃.</li>
+              <li>Check I_total ≤ 150A.</li>
+              <li>Calculate total wire cost.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="tab-pane" id="pane-l4h3">
+          <div class="card-static">
+            <ol>
+              <li>Compare two designs: (A) all 16mm² vs (B) mixed — 25mm² for farthest, 10mm² for nearest. Which is more cost-effective?</li>
+              <li>If the school adds solar panels as a second power source, how would you modify your analysis?</li>
+              <li>Research: What is "smart charging" (智能充电)? Write 200 words.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <p><a href="lesson3.html" style="color:var(--accent);text-decoration:none;">← Lesson 3</a> &nbsp;|&nbsp; <a href="index.html" style="color:var(--accent);text-decoration:none;">Overview</a> &nbsp;|&nbsp; <a href="lesson5.html" style="color:var(--accent);text-decoration:none;">Lesson 5 →</a></p>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
